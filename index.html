@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jutar Bari — Premium Footwear</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #111;
+    --white: #fff;
+    --cream: #faf8f4;
+    --tan: #c9a96e;
+    --tan-dark: #a07840;
+    --tan-light: #f0e6d3;
+    --gray: #888;
+    --gray-light: #eee;
+    --gray-mid: #ddd;
+    --red: #c0392b;
+    --green: #1a7a4c;
+    --radius: 4px;
+    --radius-lg: 10px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--black);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: var(--tan);
+    text-decoration: none; letter-spacing: 1px;
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: #ccc; text-decoration: none; font-size: 14px; font-weight: 400; transition: color .2s; }
+  .nav-links a:hover { color: var(--tan); }
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+  .cart-btn {
+    background: var(--tan); color: var(--black);
+    border: none; padding: 8px 18px; border-radius: var(--radius); cursor: pointer;
+    font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px;
+  }
+  .cart-badge {
+    background: var(--black); color: var(--tan);
+    border-radius: 50%; width: 20px; height: 20px;
+    font-size: 11px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--black);
+    min-height: 86vh;
+    display: flex; align-items: center;
+    padding: 0 5vw;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, #2a1f10 0%, #111 60%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 560px; }
+  .hero-eyebrow {
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--tan); margin-bottom: 20px; font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 76px);
+    color: var(--white); line-height: 1.1; margin-bottom: 24px;
+  }
+  .hero h1 em { color: var(--tan); font-style: normal; }
+  .hero p { color: #aaa; font-size: 17px; margin-bottom: 36px; max-width: 420px; }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--tan); color: var(--black);
+    padding: 14px 30px; border-radius: var(--radius);
+    font-size: 15px; font-weight: 600; text-decoration: none;
+    display: inline-block; transition: background .2s;
+  }
+  .btn-primary:hover { background: var(--tan-dark); }
+  .btn-ghost {
+    border: 1px solid #555; color: #ccc;
+    padding: 14px 30px; border-radius: var(--radius);
+    font-size: 15px; font-weight: 400; text-decoration: none;
+    display: inline-block; transition: border-color .2s, color .2s;
+  }
+  .btn-ghost:hover { border-color: var(--tan); color: var(--tan); }
+
+  .hero-img {
+    position: absolute; right: 5vw; bottom: 0;
+    width: 420px; height: 380px;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .shoe-illus { width: 100%; height: auto; }
+
+  /* SECTION WRAPPER */
+  section { padding: 80px 5vw; }
+  .section-label {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--tan); font-weight: 600; margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 3.5vw, 42px);
+    line-height: 1.2; margin-bottom: 40px;
+  }
+
+  /* CATEGORIES */
+  .categories { background: var(--cream); }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+  }
+  .cat-card {
+    background: var(--white);
+    border: 1px solid var(--gray-mid);
+    border-radius: var(--radius-lg);
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .2s, transform .2s;
+    text-decoration: none; color: inherit;
+  }
+  .cat-card:hover { border-color: var(--tan); transform: translateY(-3px); }
+  .cat-icon { font-size: 38px; margin-bottom: 12px; }
+  .cat-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .cat-card p { font-size: 12px; color: var(--gray); }
+
+  /* PRODUCTS */
+  .products { background: var(--white); }
+  .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+  .filter-btn {
+    padding: 8px 18px; border-radius: 99px;
+    border: 1px solid var(--gray-mid); background: var(--white);
+    font-size: 13px; cursor: pointer; transition: all .15s;
+    font-family: 'Inter', sans-serif;
+  }
+  .filter-btn.active { background: var(--black); color: var(--white); border-color: var(--black); }
+  .filter-btn:hover:not(.active) { border-color: var(--tan); }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 24px;
+  }
+  .product-card {
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .product-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,.1); transform: translateY(-3px); }
+  .product-img {
+    background: var(--cream);
+    height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px; position: relative; overflow: hidden;
+  }
+  .product-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--red); color: var(--white);
+    font-size: 11px; font-weight: 600; padding: 3px 9px;
+    border-radius: 99px; letter-spacing: .5px;
+  }
+  .product-badge.new { background: var(--black); }
+  .product-info { padding: 16px; }
+  .product-cat { font-size: 11px; color: var(--tan); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; margin-bottom: 4px; }
+  .product-name { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .product-price { display: flex; align-items: baseline; gap: 8px; margin-bottom: 14px; }
+  .price-new { font-size: 18px; font-weight: 700; color: var(--black); }
+  .price-old { font-size: 13px; color: var(--gray); text-decoration: line-through; }
+  .add-to-cart {
+    width: 100%; padding: 10px;
+    background: var(--black); color: var(--white);
+    border: none; border-radius: var(--radius); cursor: pointer;
+    font-size: 14px; font-weight: 500; transition: background .2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .add-to-cart:hover { background: var(--tan); color: var(--black); }
+
+  /* HOW IT WORKS */
+  .how { background: var(--black); color: var(--white); }
+  .how .section-title { color: var(--white); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; }
+  .step {
+    padding: 32px 28px;
+    border-right: 1px solid #222;
+    position: relative;
+  }
+  .step:last-child { border-right: none; }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px; color: #222; font-weight: 700;
+    line-height: 1; margin-bottom: 16px;
+  }
+  .step-icon { font-size: 28px; margin-bottom: 12px; }
+  .step h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+  .step p { color: #888; font-size: 14px; }
+
+  /* ORDER FORM */
+  .order-section { background: var(--cream); }
+  .order-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  @media (max-width: 768px) { .order-grid { grid-template-columns: 1fr; } }
+
+  .order-form { background: var(--white); border: 1px solid var(--gray-mid); border-radius: var(--radius-lg); padding: 36px; }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 28px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #444; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 11px 14px;
+    border: 1px solid var(--gray-mid); border-radius: var(--radius);
+    font-size: 14px; font-family: 'Inter', sans-serif;
+    transition: border-color .15s;
+    background: var(--white); color: var(--black);
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--tan);
+  }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+
+  .size-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .size-opt {
+    width: 44px; height: 36px;
+    border: 1px solid var(--gray-mid); border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; cursor: pointer; transition: all .15s;
+  }
+  .size-opt:hover { border-color: var(--tan); }
+  .size-opt.selected { background: var(--black); color: var(--white); border-color: var(--black); }
+
+  .submit-order {
+    width: 100%; padding: 15px;
+    background: var(--tan); color: var(--black);
+    border: none; border-radius: var(--radius);
+    font-size: 16px; font-weight: 700; cursor: pointer;
+    font-family: 'Inter', sans-serif; transition: background .2s; margin-top: 8px;
+  }
+  .submit-order:hover { background: var(--tan-dark); color: var(--white); }
+
+  /* ORDER SUMMARY */
+  .order-summary { position: sticky; top: 80px; }
+  .summary-card { background: var(--white); border: 1px solid var(--gray-mid); border-radius: var(--radius-lg); padding: 28px; margin-bottom: 20px; }
+  .summary-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--gray-light); }
+  .cart-items { list-style: none; margin-bottom: 20px; }
+  .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--gray-light); }
+  .cart-item:last-child { border-bottom: none; }
+  .item-info { display: flex; gap: 12px; align-items: center; }
+  .item-emoji { font-size: 28px; }
+  .item-name { font-size: 14px; font-weight: 500; }
+  .item-size { font-size: 12px; color: var(--gray); }
+  .item-price { font-size: 15px; font-weight: 600; }
+  .remove-item { background: none; border: none; color: var(--gray); cursor: pointer; font-size: 18px; margin-left: 8px; }
+  .remove-item:hover { color: var(--red); }
+
+  .totals { border-top: 1px solid var(--gray-light); padding-top: 16px; }
+  .total-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; }
+  .total-row.grand { font-size: 17px; font-weight: 700; padding-top: 8px; border-top: 1px solid var(--gray-mid); margin-top: 8px; }
+
+  .payment-card { background: var(--white); border: 1px solid var(--gray-mid); border-radius: var(--radius-lg); padding: 24px; }
+  .payment-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+  .payment-method {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+    border: 1px solid var(--gray-mid); border-radius: var(--radius);
+    margin-bottom: 10px; cursor: pointer; transition: border-color .15s;
+  }
+  .payment-method input[type="radio"] { accent-color: var(--tan); }
+  .payment-method:hover { border-color: var(--tan); }
+  .payment-method label { font-size: 14px; font-weight: 500; cursor: pointer; flex: 1; }
+  .payment-logo { font-size: 20px; }
+
+  /* TRACKING */
+  .track-section { background: var(--white); }
+  .track-form { max-width: 500px; display: flex; gap: 12px; margin-bottom: 48px; }
+  .track-form input { flex: 1; padding: 12px 16px; border: 1px solid var(--gray-mid); border-radius: var(--radius); font-size: 14px; font-family: 'Inter', sans-serif; }
+  .track-btn {
+    background: var(--black); color: var(--white);
+    border: none; padding: 12px 24px; border-radius: var(--radius);
+    font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    font-family: 'Inter', sans-serif; transition: background .2s;
+  }
+  .track-btn:hover { background: var(--tan); color: var(--black); }
+
+  .tracker { display: none; }
+  .tracker.visible { display: block; }
+  .tracker-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 12px; }
+  .order-id-badge {
+    background: var(--cream); border: 1px solid var(--gray-mid);
+    padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 600;
+  }
+  .est-delivery { font-size: 13px; color: var(--gray); }
+  .est-delivery strong { color: var(--green); font-size: 14px; }
+
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 14px; top: 4px; bottom: 4px;
+    width: 2px; background: var(--gray-light);
+  }
+  .tl-step { position: relative; margin-bottom: 36px; }
+  .tl-dot {
+    position: absolute; left: -40px; top: 2px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--gray-light); border: 2px solid var(--gray-mid);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .tl-step.done .tl-dot { background: var(--green); border-color: var(--green); }
+  .tl-step.active .tl-dot { background: var(--tan); border-color: var(--tan); animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(201,169,110,.4); } 50% { box-shadow: 0 0 0 8px rgba(201,169,110,0); } }
+  .tl-step h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .tl-step p { font-size: 13px; color: var(--gray); }
+  .tl-step .tl-time { font-size: 12px; color: var(--tan); font-weight: 500; margin-top: 4px; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--cream); }
+  .review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .review-card { background: var(--white); border: 1px solid var(--gray-mid); border-radius: var(--radius-lg); padding: 24px; }
+  .stars { color: var(--tan); font-size: 16px; margin-bottom: 12px; }
+  .review-text { font-size: 14px; line-height: 1.7; color: #444; margin-bottom: 16px; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .reviewer-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--tan-light); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: var(--tan-dark); }
+  .reviewer-name { font-size: 14px; font-weight: 600; }
+  .reviewer-loc { font-size: 12px; color: var(--gray); }
+
+  /* FOOTER */
+  footer {
+    background: var(--black); color: #aaa;
+    padding: 60px 5vw 32px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+  @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  .footer-brand .nav-logo { display: inline-block; margin-bottom: 14px; }
+  .footer-brand p { font-size: 13px; line-height: 1.7; max-width: 260px; }
+  footer h4 { color: var(--white); font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 10px; }
+  footer ul a { color: #888; text-decoration: none; font-size: 13px; transition: color .2s; }
+  footer ul a:hover { color: var(--tan); }
+  .footer-bottom { border-top: 1px solid #222; padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom p { font-size: 12px; color: #555; }
+  .social-links { display: flex; gap: 14px; }
+  .social-links a { color: #555; text-decoration: none; font-size: 20px; transition: color .2s; }
+  .social-links a:hover { color: var(--tan); }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+    background: var(--black); color: var(--white);
+    padding: 14px 22px; border-radius: var(--radius-lg);
+    font-size: 14px; font-weight: 500;
+    transform: translateY(80px); opacity: 0;
+    transition: all .3s; pointer-events: none;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.success { border-left: 4px solid var(--green); }
+  .toast.info { border-left: 4px solid var(--tan); }
+
+  /* SUCCESS OVERLAY */
+  .success-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,.7);
+    align-items: center; justify-content: center;
+  }
+  .success-overlay.show { display: flex; }
+  .success-modal {
+    background: var(--white); border-radius: var(--radius-lg);
+    padding: 48px 40px; max-width: 420px; width: 90%;
+    text-align: center;
+  }
+  .success-modal .big-check { font-size: 64px; margin-bottom: 20px; }
+  .success-modal h2 { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 12px; }
+  .success-modal p { color: var(--gray); font-size: 15px; margin-bottom: 24px; }
+  .order-code { font-family: monospace; font-size: 20px; font-weight: 700; color: var(--tan); background: var(--tan-light); padding: 10px 20px; border-radius: var(--radius); display: inline-block; margin-bottom: 24px; }
+  .close-modal { background: var(--black); color: var(--white); border: none; padding: 12px 28px; border-radius: var(--radius); cursor: pointer; font-size: 15px; font-weight: 600; font-family: 'Inter', sans-serif; }
+
+  @media (max-width: 900px) {
+    .hero-img { display: none; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .step { border-right: none; border-bottom: 1px solid #222; }
+    .step:nth-child(odd) { border-right: 1px solid #222; }
+    .step:last-child { border-bottom: none; }
+    .nav-links { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 60px 5vw; }
+    .form-row { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .step { border-right: none; }
+    .step:nth-child(odd) { border-right: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">জুতার বাড়ি</a>
+  <ul class="nav-links">
+    <li><a href="#products">Collection</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#track">Track</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">
+      🛒 Cart <span class="cart-badge" id="cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Dhaka's Favourite Shoe Store</p>
+    <h1>Step Into <em>Style</em> with Confidence</h1>
+    <p>From casual sneakers to formal leather — handpicked footwear delivered right to your door across Bangladesh.</p>
+    <div class="hero-ctas">
+      <a href="#products" class="btn-primary">Shop Collection</a>
+      <a href="#order" class="btn-ghost">Place an Order</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <svg class="shoe-illus" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Shoe silhouette illustration -->
+      <ellipse cx="200" cy="270" rx="170" ry="18" fill="#1a1a1a"/>
+      <!-- Sole -->
+      <path d="M60 230 Q50 240 60 252 L340 252 Q360 252 360 238 Q360 224 330 220 L290 218 L60 230Z" fill="#6b4c2a"/>
+      <!-- Upper body -->
+      <path d="M70 230 L80 170 Q85 140 120 130 L280 125 Q340 120 350 160 L360 220 L70 230Z" fill="#c9a96e"/>
+      <!-- Toe cap -->
+      <path d="M70 230 L80 180 Q82 160 100 155 L160 150 Q140 165 130 185 L115 220 Z" fill="#b8935a"/>
+      <!-- Laces area -->
+      <rect x="140" y="130" width="150" height="70" rx="8" fill="#d4b47e" opacity=".6"/>
+      <!-- Laces -->
+      <line x1="150" y1="145" x2="280" y2="145" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="150" y1="158" x2="280" y2="158" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="150" y1="171" x2="280" y2="171" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="150" y1="184" x2="280" y2="184" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Tongue -->
+      <path d="M200 130 Q210 120 215 105 Q215 95 200 93 Q185 95 185 105 Q190 120 200 130Z" fill="#c9a96e"/>
+      <!-- Heel -->
+      <path d="M330 220 Q355 218 360 235 Q360 252 340 252 L310 252 L310 235 Z" fill="#a07840"/>
+      <!-- Swoosh accent -->
+      <path d="M120 190 Q200 170 310 185" stroke="white" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+    </svg>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-label">Browse by type</div>
+  <div class="section-title">Find Your Perfect Fit</div>
+  <div class="cat-grid">
+    <a href="#products" class="cat-card" onclick="filterProducts('sneakers')">
+      <div class="cat-icon">👟</div>
+      <h3>Sneakers</h3>
+      <p>Casual & sporty</p>
+    </a>
+    <a href="#products" class="cat-card" onclick="filterProducts('formal')">
+      <div class="cat-icon">👞</div>
+      <h3>Formal</h3>
+      <p>Office & occasions</p>
+    </a>
+    <a href="#products" class="cat-card" onclick="filterProducts('sandals')">
+      <div class="cat-icon">🩴</div>
+      <h3>Sandals</h3>
+      <p>Light & breezy</p>
+    </a>
+    <a href="#products" class="cat-card" onclick="filterProducts('boots')">
+      <div class="cat-icon">🥾</div>
+      <h3>Boots</h3>
+      <p>Rugged & stylish</p>
+    </a>
+    <a href="#products" class="cat-card" onclick="filterProducts('kids')">
+      <div class="cat-icon">👧</div>
+      <h3>Kids</h3>
+      <p>Fun & durable</p>
+    </a>
+    <a href="#products" class="cat-card" onclick="filterProducts('ladies')">
+      <div class="cat-icon">👠</div>
+      <h3>Ladies</h3>
+      <p>Elegant & trendy</p>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-label">Our collection</div>
+  <div class="section-title">Top Picks This Season</div>
+  <div class="filter-bar" id="filter-bar">
+    <button class="filter-btn active" onclick="setFilter(this,'all')">All</button>
+    <button class="filter-btn" onclick="setFilter(this,'sneakers')">Sneakers</button>
+    <button class="filter-btn" onclick="setFilter(this,'formal')">Formal</button>
+    <button class="filter-btn" onclick="setFilter(this,'sandals')">Sandals</button>
+    <button class="filter-btn" onclick="setFilter(this,'boots')">Boots</button>
+    <button class="filter-btn" onclick="setFilter(this,'kids')">Kids</button>
+    <button class="filter-btn" onclick="setFilter(this,'ladies')">Ladies</button>
+  </div>
+  <div class="product-grid" id="product-grid"></div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-label" style="color:var(--tan)">Simple process</div>
+  <div class="section-title" style="color:white;margin-bottom:48px">Order to Doorstep in 4 Steps</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">🛍️</div>
+      <h3>Browse & Add to Cart</h3>
+      <p>Pick your shoes, select the right size, and add them to your order.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">📝</div>
+      <h3>Fill Your Details</h3>
+      <p>Enter your name, phone, and delivery address. Cash or bKash accepted.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">💳</div>
+      <h3>Confirm & Pay</h3>
+      <p>Pay on delivery or send bKash payment. We confirm your order by call.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-icon">🚚</div>
+      <h3>Fast Delivery</h3>
+      <p>Dhaka: 1–2 days. Outside Dhaka: 3–5 days via Sundarban or SA Paribahan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER SECTION -->
+<section class="order-section" id="order">
+  <div class="section-label">Place your order</div>
+  <div class="section-title">Complete Your Order</div>
+  <div class="order-grid">
+    <!-- FORM -->
+    <div class="order-form">
+      <div class="form-title">Delivery Details</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="f-name" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="f-phone" placeholder="01XXXXXXXXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Delivery Address *</label>
+        <textarea id="f-address" placeholder="House, road, area, district..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>City / District *</label>
+          <select id="f-city">
+            <option value="">Select district</option>
+            <option>Dhaka</option><option>Chattogram</option><option>Sylhet</option>
+            <option>Rajshahi</option><option>Khulna</option><option>Barishal</option>
+            <option>Mymensingh</option><option>Rangpur</option><option>Comilla</option>
+            <option>Gazipur</option><option>Narayanganj</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Zip / Postcode</label>
+          <input type="text" id="f-zip" placeholder="e.g. 1212">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Special Instructions</label>
+        <textarea id="f-note" placeholder="Colour preference, gift wrapping, etc." style="min-height:60px"></textarea>
+      </div>
+      <div style="margin-bottom:18px">
+        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:10px;color:#444;">Payment Method *</label>
+        <div class="payment-method" onclick="selectPayment(this,'cod')">
+          <input type="radio" name="payment" value="cod" id="pm-cod" checked>
+          <span class="payment-logo">💵</span>
+          <label for="pm-cod">Cash on Delivery</label>
+        </div>
+        <div class="payment-method" onclick="selectPayment(this,'bkash')">
+          <input type="radio" name="payment" value="bkash" id="pm-bkash">
+          <span class="payment-logo">📱</span>
+          <label for="pm-bkash">bKash (01XXXXXXXXX)</label>
+        </div>
+        <div class="payment-method" onclick="selectPayment(this,'nagad')">
+          <input type="radio" name="payment" value="nagad" id="pm-nagad">
+          <span class="payment-logo">🟠</span>
+          <label for="pm-nagad">Nagad</label>
+        </div>
+      </div>
+      <button class="submit-order" onclick="placeOrder()">✅ Place Order Now</button>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="order-summary">
+      <div class="summary-card">
+        <h3>Your Cart</h3>
+        <ul class="cart-items" id="cart-list">
+          <li style="text-align:center;color:#aaa;padding:20px 0;font-size:14px">Your cart is empty.<br>Add items from the collection above.</li>
+        </ul>
+        <div class="totals" id="cart-totals" style="display:none">
+          <div class="total-row"><span>Subtotal</span><span id="subtotal">৳0</span></div>
+          <div class="total-row"><span>Delivery</span><span id="delivery-fee">৳80</span></div>
+          <div class="total-row grand"><span>Total</span><span id="grand-total">৳80</span></div>
+        </div>
+      </div>
+      <div class="summary-card" style="background:var(--tan-light);border-color:var(--tan)">
+        <h3 style="border-bottom-color:var(--tan)">📞 Need Help?</h3>
+        <p style="font-size:14px;color:#555;margin-bottom:10px">Call or WhatsApp us anytime:</p>
+        <p style="font-size:18px;font-weight:700;color:var(--tan-dark)">01XXXXXXXXX</p>
+        <p style="font-size:13px;color:#777;margin-top:6px">Sat – Thu, 9 AM – 9 PM</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER TRACKER -->
+<section class="track-section" id="track">
+  <div class="section-label">Delivery tracking</div>
+  <div class="section-title">Track Your Order</div>
+  <div class="track-form">
+    <input type="text" id="track-input" placeholder="Enter your Order ID (e.g. JB-2024-0012)">
+    <button class="track-btn" onclick="trackOrder()">Track →</button>
+  </div>
+  <div class="tracker" id="tracker">
+    <div class="tracker-header">
+      <div>
+        <div class="order-id-badge" id="track-order-id"></div>
+        <div class="est-delivery" style="margin-top:8px">Estimated delivery: <strong id="est-date"></strong></div>
+      </div>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="testimonials" id="reviews">
+  <div class="section-label">Customer love</div>
+  <div class="section-title">What Our Customers Say</div>
+  <div class="review-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Ordered two pairs of sneakers and they arrived the next day! Quality is excellent and exactly what I saw in the photos. Will definitely order again from Jutar Bari."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">RA</div>
+        <div><div class="reviewer-name">Rafiqul Alam</div><div class="reviewer-loc">Dhaka, Mirpur</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The formal shoes I got for my wedding were stunning. Great price, genuine leather, and the delivery was super fast. The packaging was also very careful."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">SF</div>
+        <div><div class="reviewer-name">Sumaiya Ferdous</div><div class="reviewer-loc">Chattogram</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <p class="review-text">"Got sandals for my whole family. Good quality at an affordable price. They followed up after delivery to make sure everything was fine. Very good service!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">MK</div>
+        <div><div class="reviewer-name">Mostafa Karim</div><div class="reviewer-loc">Sylhet</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Kids boots for my son — he absolutely loves them. Very sturdy and true to size. The bKash payment process was smooth and I got confirmation within minutes."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">NN</div>
+        <div><div class="reviewer-name">Nasrin Nahar</div><div class="reviewer-loc">Gazipur</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">জুতার বাড়ি</a>
+      <p>Your trusted online shoe store in Bangladesh. Quality footwear for every occasion, delivered to your doorstep.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#products">Sneakers</a></li>
+        <li><a href="#products">Formal Shoes</a></li>
+        <li><a href="#products">Sandals</a></li>
+        <li><a href="#products">Boots</a></li>
+        <li><a href="#products">Kids' Shoes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#order">Place Order</a></li>
+        <li><a href="#track">Track Order</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">Facebook Page</a></li>
+        <li><a href="#">WhatsApp Us</a></li>
+        <li><a href="#">01XXXXXXXXX</a></li>
+        <li><a href="#">Dhaka, Bangladesh</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 জুতার বাড়ি — All rights reserved.</p>
+    <div class="social-links">
+      <a href="#" title="Facebook">f</a>
+      <a href="#" title="WhatsApp">w</a>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- SUCCESS MODAL -->
+<div class="success-overlay" id="success-overlay">
+  <div class="success-modal">
+    <div class="big-check">✅</div>
+    <h2>Order Placed!</h2>
+    <p>Thank you! We'll call you to confirm your order within 1 hour.</p>
+    <div class="order-code" id="modal-order-id"></div>
+    <p style="font-size:13px;margin-bottom:24px">Save this ID to track your order status.</p>
+    <button class="close-modal" onclick="closeModal()">Continue Shopping</button>
+  </div>
+</div>
+
+<script>
+// ===== PRODUCTS DATA =====
+const PRODUCTS = [
+  { id:1, name:'Air Comfort Trainer', cat:'sneakers', price:1850, oldPrice:2400, emoji:'👟', badge:'Sale', color:'White/Blue' },
+  { id:2, name:'Classic Canvas Low', cat:'sneakers', price:1200, emoji:'👟', badge:'New', color:'Black' },
+  { id:3, name:'Oxford Leather',       cat:'formal',   price:3200, oldPrice:3800, emoji:'👞', badge:'Sale', color:'Brown' },
+  { id:4, name:'Derby Brogue',         cat:'formal',   price:2900, emoji:'👞', badge:'', color:'Black' },
+  { id:5, name:'Flip Flop Comfort',    cat:'sandals',  price:650,  emoji:'🩴', badge:'', color:'Navy' },
+  { id:6, name:'Leather Sandal',       cat:'sandals',  price:1100, emoji:'🩴', badge:'New', color:'Tan' },
+  { id:7, name:'Trek Boot Pro',        cat:'boots',    price:2600, oldPrice:3000, emoji:'🥾', badge:'Sale', color:'Khaki' },
+  { id:8, name:'Ankle Boot Classic',   cat:'boots',    price:2200, emoji:'🥾', badge:'', color:'Brown' },
+  { id:9, name:'Kids Colour Run',      cat:'kids',     price:950,  emoji:'👟', badge:'New', color:'Red/Yellow' },
+  { id:10,name:'Mini Oxford',          cat:'kids',     price:850,  oldPrice:1100, emoji:'👞', badge:'Sale', color:'Black' },
+  { id:11,name:'Heel Sling Back',      cat:'ladies',   price:1650, emoji:'👠', badge:'New', color:'Rose Gold' },
+  { id:12,name:'Block Heel Mule',      cat:'ladies',   price:1400, oldPrice:1800, emoji:'👡', badge:'Sale', color:'Nude' },
+];
+
+let cart = [];
+let activeFilter = 'all';
+
+function renderProducts(filter) {
+  const grid = document.getElementById('product-grid');
+  const items = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === filter);
+  grid.innerHTML = items.map(p => `
+    <div class="product-card">
+      <div class="product-img">
+        ${p.badge ? `<div class="product-badge ${p.badge==='New'?'new':''}">${p.badge}</div>` : ''}
+        <span>${p.emoji}</span>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">${p.cat}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-price">
+          <span class="price-new">৳${p.price.toLocaleString()}</span>
+          ${p.oldPrice ? `<span class="price-old">৳${p.oldPrice.toLocaleString()}</span>` : ''}
+        </div>
+        <button class="add-to-cart" onclick="addToCart(${p.id})">Add to Cart</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setFilter(btn, filter) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter = filter;
+  renderProducts(filter);
+}
+
+function filterProducts(cat) {
+  activeFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.toLowerCase() === cat || (cat === 'all' && b.textContent === 'All'));
+  });
+  renderProducts(cat);
+  setTimeout(() => document.getElementById('products').scrollIntoView({behavior:'smooth'}), 100);
+}
+
+// ===== CART =====
+function addToCart(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  const existing = cart.find(x => x.id === id);
+  if (existing) { existing.qty++; }
+  else { cart.push({...p, qty: 1}); }
+  updateCart();
+  showToast(`${p.emoji} ${p.name} added to cart!`, 'info');
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(x => x.id !== id);
+  updateCart();
+}
+
+function updateCart() {
+  const count = cart.reduce((s,x) => s + x.qty, 0);
+  document.getElementById('cart-count').textContent = count;
+
+  const list = document.getElementById('cart-list');
+  if (cart.length === 0) {
+    list.innerHTML = '<li style="text-align:center;color:#aaa;padding:20px 0;font-size:14px">Your cart is empty.<br>Add items from the collection above.</li>';
+    document.getElementById('cart-totals').style.display = 'none';
+    return;
+  }
+
+  list.innerHTML = cart.map(item => `
+    <li class="cart-item">
+      <div class="item-info">
+        <span class="item-emoji">${item.emoji}</span>
+        <div>
+          <div class="item-name">${item.name} ${item.qty > 1 ? `×${item.qty}` : ''}</div>
+          <div class="item-size">${item.color}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center">
+        <span class="item-price">৳${(item.price * item.qty).toLocaleString()}</span>
+        <button class="remove-item" onclick="removeFromCart(${item.id})" title="Remove">×</button>
+      </div>
+    </li>
+  `).join('');
+
+  const subtotal = cart.reduce((s,x) => s + x.price * x.qty, 0);
+  const delivery = document.getElementById('f-city') && document.getElementById('f-city').value === 'Dhaka' ? 60 : 120;
+  document.getElementById('subtotal').textContent = '৳' + subtotal.toLocaleString();
+  document.getElementById('delivery-fee').textContent = '৳' + delivery;
+  document.getElementById('grand-total').textContent = '৳' + (subtotal + delivery).toLocaleString();
+  document.getElementById('cart-totals').style.display = 'block';
+}
+
+document.getElementById('f-city').addEventListener('change', updateCart);
+
+// ===== PAYMENT =====
+function selectPayment(el, val) {
+  document.getElementById('pm-' + val).checked = true;
+}
+
+// ===== ORDER =====
+function placeOrder() {
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const address = document.getElementById('f-address').value.trim();
+  const city = document.getElementById('f-city').value;
+
+  if (!name) { showToast('⚠️ Please enter your name', 'error'); return; }
+  if (!phone || phone.length < 10) { showToast('⚠️ Enter a valid phone number', 'error'); return; }
+  if (!address) { showToast('⚠️ Please enter your delivery address', 'error'); return; }
+  if (!city) { showToast('⚠️ Please select your district', 'error'); return; }
+  if (cart.length === 0) { showToast('⚠️ Your cart is empty!', 'error'); return; }
+
+  const orderId = 'JB-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+  document.getElementById('modal-order-id').textContent = orderId;
+  document.getElementById('success-overlay').classList.add('show');
+
+  // Clear cart
+  cart = [];
+  updateCart();
+
+  // Clear form
+  ['f-name','f-phone','f-address','f-zip','f-note'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f-city').value = '';
+}
+
+function closeModal() {
+  document.getElementById('success-overlay').classList.remove('show');
+}
+
+// ===== TRACKER =====
+const TRACK_STATES = [
+  { label: 'Order Confirmed', icon: '✅', desc: 'Your order has been received and confirmed.' },
+  { label: 'Processing',      icon: '📦', desc: 'We are packing your shoes carefully.' },
+  { label: 'Dispatched',      icon: '🚚', desc: 'Your parcel is on the way to the courier.' },
+  { label: 'Out for Delivery',icon: '🛵', desc: 'Delivery agent is heading to your address.' },
+  { label: 'Delivered',       icon: '🎉', desc: 'Package delivered successfully. Enjoy!' },
+];
+
+function trackOrder() {
+  const val = document.getElementById('track-input').value.trim();
+  if (!val) { showToast('Please enter an Order ID', 'error'); return; }
+
+  const activeStep = Math.floor(Math.random() * 5);
+
+  const addDays = (d) => {
+    const date = new Date();
+    date.setDate(date.getDate() + d);
+    return date.toLocaleDateString('en-BD', { weekday: 'short', day: 'numeric', month: 'short' });
+  };
+
+  document.getElementById('track-order-id').textContent = val;
+  document.getElementById('est-date').textContent = addDays(activeStep >= 3 ? 1 : 3);
+
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = TRACK_STATES.map((s, i) => {
+    const cls = i < activeStep ? 'done' : i === activeStep ? 'active' : '';
+    const check = i < activeStep ? '✓' : '';
+    const timeStr = i <= activeStep ? `${i === activeStep ? 'In progress' : 'Completed ' + addDays(-(activeStep - i))}` : 'Pending';
+    return `
+      <div class="tl-step ${cls}">
+        <div class="tl-dot">${cls === 'done' ? '✓' : s.icon}</div>
+        <h4>${s.label}</h4>
+        <p>${s.desc}</p>
+        <div class="tl-time">${timeStr}</div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('tracker').classList.add('visible');
+}
+
+// ===== TOAST =====
+let toastTimer;
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + (type || '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// Init
+renderProducts('all');
+</script>
+</body>
+</html>
